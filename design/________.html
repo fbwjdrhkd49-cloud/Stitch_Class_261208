@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>학습 상담 — 길잡이 AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7c01465cac9bc6f3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-accent': '#FFB3B3',
+        'deep-accent': '#972121',
+        'text-secondary': '#666666',
+        'divider-gray': '#E0E0E0',
+        'bg-tertiary': '#F5F5F5',
+        'border-subtle': '#CCCCCC',
+        'light-primary': '#000000',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFB3B3',
+        'light-on-primary-container': '#000000',
+        'light-secondary': '#972121',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5F5F5',
+        'light-on-secondary-container': '#000000',
+        'light-tertiary': '#666666',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E0E0E0',
+        'light-on-tertiary-container': '#000000',
+        'light-error': '#972121',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFB3B3',
+        'light-on-error-container': '#000000',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#000000',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#F5F5F5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F5F5',
+        'light-surface-container': '#EBEBEB',
+        'light-surface-container-high': '#E0E0E0',
+        'light-surface-container-highest': '#CCCCCC',
+        'light-on-surface': '#000000',
+        'light-surface-variant': '#F5F5F5',
+        'light-on-surface-variant': '#666666',
+        'light-outline': '#000000',
+        'light-outline-variant': '#E0E0E0',
+        'light-inverse-surface': '#000000',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#FFB3B3',
+        'dark-primary': '#FFB3B3',
+        'dark-on-primary': '#000000',
+        'dark-primary-container': '#972121',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#CCCCCC',
+        'dark-on-secondary': '#000000',
+        'dark-secondary-container': '#333333',
+        'dark-on-secondary-container': '#FFFFFF',
+        'dark-tertiary': '#999999',
+        'dark-on-tertiary': '#000000',
+        'dark-tertiary-container': '#262626',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB3B3',
+        'dark-on-error': '#000000',
+        'dark-error-container': '#972121',
+        'dark-on-error-container': '#FFFFFF',
+        'dark-background': '#121212',
+        'dark-on-background': '#FFFFFF',
+        'dark-surface': '#121212',
+        'dark-surface-dim': '#000000',
+        'dark-surface-bright': '#262626',
+        'dark-surface-container-lowest': '#000000',
+        'dark-surface-container-low': '#1A1A1A',
+        'dark-surface-container': '#222222',
+        'dark-surface-container-high': '#2C2C2C',
+        'dark-surface-container-highest': '#363636',
+        'dark-on-surface': '#FFFFFF',
+        'dark-surface-variant': '#262626',
+        'dark-on-surface-variant': '#CCCCCC',
+        'dark-outline': '#CCCCCC',
+        'dark-outline-variant': '#333333',
+        'dark-inverse-surface': '#FFFFFF',
+        'dark-inverse-on-surface': '#000000',
+        'dark-inverse-primary': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"IBM Plex Mono"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '56px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '300' }],
+        'body-md': ['16px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest/95 border-b border-light-outline-variant/40">
+      <div class="max-w-4xl mx-auto px-4 md:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <a href="../main-page/MainPage.html" class="inline-flex items-center gap-2.5 text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-full pr-2 shrink-0">
+          <span class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+          </span>
+          <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">길잡이 AI</span>
+        </a>
+
+        <nav aria-label="주요 메뉴" class="flex items-center gap-1.5 sm:gap-4">
+          <a href="../main-page/MainPage.html" class="px-2.5 sm:px-3 py-1.5 rounded-md font-label text-label-sm sm:text-label-md text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change" data-design-text-token="label-md">홈</a>
+          <a href="ChatbotInputPage.html" class="px-2.5 sm:px-3 py-1.5 rounded-md font-label text-label-sm sm:text-label-md text-light-primary bg-light-surface-container-low transition-colors duration-state-change" data-design-text-token="label-md">챗봇 상담</a>
+          <a href="../account-management/AccountManagementPage.html" class="px-2.5 sm:px-3 py-1.5 rounded-md font-label text-label-sm sm:text-label-md text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change" data-design-text-token="label-md">회원정보 관리</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Chat Area -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 md:px-6 py-6 flex flex-col gap-6">
+      <!-- Intro Banner -->
+      <div class="bg-light-surface-container-low rounded-lg px-5 py-4 flex items-center justify-between gap-4 border border-light-outline-variant/40">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+          </span>
+          <div>
+            <h1 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">학습 상담 대화방</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">공부 계획, 과목별 질문, 집중력 관리 등 무엇이든 편하게 이야기해 보세요.</p>
+          </div>
+        </div>
+        <span class="hidden sm:inline-flex font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">오늘의 상담</span>
+      </div>
+
+      <!-- Message Thread -->
+      <section id="chat-messages" aria-label="상담 대화 내역" class="flex-1 flex flex-col gap-5">
+        <!-- Bot Welcome Message -->
+        <div class="flex items-start gap-3 max-w-2xl">
+          <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 mt-0.5">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center gap-2">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">길잡이 AI</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">18:10</span>
+            </div>
+            <div class="bg-light-surface-container-lowest rounded-lg rounded-tl-sm px-5 py-4 shadow-sm border border-light-outline-variant/50">
+              <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">안녕하세요, 서연님! 오늘 어떤 학습 고민을 함께 해결해 볼까요? 시험 준비 일정이나 집중이 잘 안 되는 과목이 있다면 편하게 말씀해 주세요.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- User Message -->
+        <div class="flex items-start justify-end gap-3 self-end max-w-xl">
+          <div class="flex flex-col items-end gap-1.5">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">18:12</span>
+            <div class="bg-light-primary text-light-on-primary rounded-lg rounded-tr-sm px-5 py-3.5 shadow-sm">
+              <p class="font-body text-body-md text-pretty" data-design-text-token="body-md">다음 주 중간고사 대비해서 수학이랑 영어 공부 시간을 어떻게 배분해야 할지 모르겠어요.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bot Reply -->
+        <div class="flex items-start gap-3 max-w-2xl">
+          <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 mt-0.5">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center gap-2">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">길잡이 AI</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">18:12</span>
+            </div>
+            <div class="bg-light-surface-container-lowest rounded-lg rounded-tl-sm px-5 py-4 shadow-sm border border-light-outline-variant/50 flex flex-col gap-2.5">
+              <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">시험이 일주일 남았다면 두 과목의 성격에 맞춰 시간대를 나누는 것이 효과적입니다.</p>
+              <ul class="list-disc pl-5 flex flex-col gap-1.5 font-body text-body-md text-light-on-surface-variant">
+                <li><strong class="text-light-on-surface font-semibold">오전/집중 시간대 (수학 60%):</strong> 개념 오답 노트와 유사 유형 문제 풀이에 집중하세요.</li>
+                <li><strong class="text-light-on-surface font-semibold">오후/마무리 시간대 (영어 40%):</strong> 지문 핵심 어휘와 빈출 문법을 30분 단위로 반복 복습하세요.</li>
+              </ul>
+              <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">하루에 총 몇 시간 정도 공부할 수 있는지 알려주시면 요일별 시간표를 바로 짜드릴게요.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Input Dock -->
+    <div class="sticky bottom-0 z-20 bg-light-surface/95 border-t border-light-outline-variant/40">
+      <div class="max-w-4xl mx-auto px-4 md:px-6 py-4">
+        <form id="chat-form" class="flex items-center gap-3 bg-light-surface-container-lowest rounded-full p-2 pl-5 shadow-md border border-light-outline-variant focus-within:border-light-primary focus-within:ring-2 focus-within:ring-light-primary/20 transition-colors duration-state-change">
+          <label for="chat-input" class="sr-only">학습 질문 입력</label>
+          <input id="chat-input" type="text" placeholder="학습과 관련된 궁금한 점을 편하게 물어보세요..." autocomplete="off" class="flex-1 bg-transparent border-none focus:ring-0 p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant">
+          <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary shadow-sm hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">전송</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('chat-form');
+      const input = document.getElementById('chat-input');
+      const messages = document.getElementById('chat-messages');
+
+      if (!form || !input || !messages) return;
+
+      function currentTime() {
+        const now = new Date();
+        return String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const text = input.value.trim();
+        if (!text) return;
+
+        const userRow = document.createElement('div');
+        userRow.className = 'flex items-start justify-end gap-3 self-end max-w-xl';
+        userRow.innerHTML =
+          '<div class="flex flex-col items-end gap-1.5">' +
+            '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">' + currentTime() + '</span>' +
+            '<div class="bg-light-primary text-light-on-primary rounded-lg rounded-tr-sm px-5 py-3.5 shadow-sm">' +
+              '<p class="font-body text-body-md text-pretty" data-design-text-token="body-md"></p>' +
+            '</div>' +
+          '</div>';
+        userRow.querySelector('p').textContent = text;
+        messages.appendChild(userRow);
+        input.value = '';
+
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+
+        setTimeout(function () {
+          const botRow = document.createElement('div');
+          botRow.className = 'flex items-start gap-3 max-w-2xl';
+          botRow.innerHTML =
+            '<div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 mt-0.5">' +
+              '<span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>' +
+            '</div>' +
+            '<div class="flex flex-col gap-1.5">' +
+              '<div class="flex items-center gap-2">' +
+                '<span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">길잡이 AI</span>' +
+                '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">' + currentTime() + '</span>' +
+              '</div>' +
+              '<div class="bg-light-surface-container-lowest rounded-lg rounded-tl-sm px-5 py-4 shadow-sm border border-light-outline-variant/50">' +
+                '<p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">좋은 질문이에요! 말씀해 주신 내용을 바탕으로 핵심 목표부터 작은 단위로 쪼개어 오늘 바로 실천할 수 있는 체크리스트를 정리해 드릴게요.</p>' +
+              '</div>' +
+            '</div>';
+          messages.appendChild(botRow);
+          window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }, 450);
+      });
+    })();
+  </script>
+
+
+</body></html>

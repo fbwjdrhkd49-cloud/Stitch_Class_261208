@@ -1,0 +1,6 @@
+{
+  "name": "길잡이 AI",
+  "description": "시험 계획 세우기부터 과목별 학습 전략, 집중력 유지 방법까지 함께 풀어가는 1:1 맞춤형 AI 학습 상담 챗봇",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

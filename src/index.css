@@ -1,0 +1,332 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Stitch color tokens */
+  --color-warm-accent: #FFB3B3;
+  --color-deep-accent: #972121;
+  --color-accent: #972121;
+  --color-text-secondary: #666666;
+  --color-divider-gray: #E0E0E0;
+  --color-bg-tertiary: #F5F5F5;
+  --color-border-subtle: #CCCCCC;
+
+  --color-light-primary: #000000;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #FFB3B3;
+  --color-light-on-primary-container: #000000;
+  --color-light-secondary: #972121;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #F5F5F5;
+  --color-light-on-secondary-container: #000000;
+  --color-light-tertiary: #666666;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #E0E0E0;
+  --color-light-on-tertiary-container: #000000;
+  --color-light-error: #972121;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFB3B3;
+  --color-light-on-error-container: #000000;
+  --color-light-background: #FFFFFF;
+  --color-light-on-background: #000000;
+  --color-light-surface: #FFFFFF;
+  --color-light-surface-dim: #F5F5F5;
+  --color-light-surface-bright: #FFFFFF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F5F5F5;
+  --color-light-surface-container: #EBEBEB;
+  --color-light-surface-container-high: #E0E0E0;
+  --color-light-surface-container-highest: #CCCCCC;
+  --color-light-on-surface: #000000;
+  --color-light-surface-variant: #F5F5F5;
+  --color-light-on-surface-variant: #666666;
+  --color-light-outline: #000000;
+  --color-light-outline-variant: #E0E0E0;
+  --color-light-inverse-surface: #000000;
+  --color-light-inverse-on-surface: #FFFFFF;
+  --color-light-inverse-primary: #FFB3B3;
+
+  --color-dark-primary: #FFB3B3;
+  --color-dark-on-primary: #000000;
+  --color-dark-primary-container: #972121;
+  --color-dark-on-primary-container: #FFFFFF;
+  --color-dark-secondary: #CCCCCC;
+  --color-dark-on-secondary: #000000;
+  --color-dark-secondary-container: #333333;
+  --color-dark-on-secondary-container: #FFFFFF;
+  --color-dark-tertiary: #999999;
+  --color-dark-on-tertiary: #000000;
+  --color-dark-tertiary-container: #262626;
+  --color-dark-on-tertiary-container: #FFFFFF;
+  --color-dark-error: #FFB3B3;
+  --color-dark-on-error: #000000;
+  --color-dark-error-container: #972121;
+  --color-dark-on-error-container: #FFFFFF;
+  --color-dark-background: #121212;
+  --color-dark-on-background: #FFFFFF;
+  --color-dark-surface: #121212;
+  --color-dark-surface-dim: #000000;
+  --color-dark-surface-bright: #262626;
+  --color-dark-surface-container-lowest: #000000;
+  --color-dark-surface-container-low: #1A1A1A;
+  --color-dark-surface-container: #222222;
+  --color-dark-surface-container-high: #2C2C2C;
+  --color-dark-surface-container-highest: #363636;
+  --color-dark-on-surface: #FFFFFF;
+  --color-dark-surface-variant: #262626;
+  --color-dark-on-surface-variant: #CCCCCC;
+  --color-dark-outline: #CCCCCC;
+  --color-dark-outline-variant: #333333;
+  --color-dark-inverse-surface: #FFFFFF;
+  --color-dark-inverse-on-surface: #000000;
+  --color-dark-inverse-primary: #000000;
+
+  /* Border radius scale */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 12px;
+  --radius-full: 9999px;
+
+  /* Font families (Korean-optimized Stitch pairing) */
+  --font-display: "PretendardVariable", "Pretendard", "IBM Plex Sans KR", sans-serif;
+  --font-headline: "IBM Plex Mono", "IBM Plex Sans KR", sans-serif;
+  --font-title: "IBM Plex Sans KR", "Pretendard", sans-serif;
+  --font-body: "IBM Plex Sans KR", "Pretendard", sans-serif;
+  --font-label: "IBM Plex Sans KR", "Pretendard", sans-serif;
+  --font-mono: "IBM Plex Mono", "IBM Plex Sans KR", monospace;
+
+  /* Type scale */
+  --text-display-lg: 3.35rem;
+  --text-display-lg--line-height: 1.18;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-lg-mobile: 2rem;
+  --text-display-lg-mobile--line-height: 1.26;
+  --text-display-lg-mobile--letter-spacing: -0.015em;
+  --text-headline-lg: 2rem;
+  --text-headline-lg--line-height: 2.375rem;
+  --text-headline-md: 1.375rem;
+  --text-headline-md--line-height: 1.875rem;
+  --text-title-lg: 1.25rem;
+  --text-title-lg--line-height: 1.625rem;
+  --text-title-md: 1rem;
+  --text-title-md--line-height: 1.375rem;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.65;
+  --text-body-md: 1rem;
+  --text-body-md--line-height: 1.5;
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.45;
+  --text-label-lg: 0.9375rem;
+  --text-label-lg--line-height: 1.125rem;
+  --text-label-md: 0.875rem;
+  --text-label-md--line-height: 1.25rem;
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 1rem;
+  --text-mono-sm: 0.75rem;
+  --text-mono-sm--line-height: 1rem;
+
+  /* Motion tokens */
+  --transition-duration-state-change: 150ms;
+  --transition-duration-surface-enter: 200ms;
+  --transition-duration-surface-exit: 150ms;
+  --ease-state-change: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@font-face {
+  font-family: "Pretendard";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PretendardVariable";
+  src: url("https://cdn.jsdelivr.net/gh/Project-Noonnu/2611030106@font-variable-694/variable-694/PretendardVariable.woff2") format("woff2");
+  font-weight: 45 930;
+  font-display: swap;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+.hero-pretendard {
+  font-family: "PretendardVariable", "Pretendard", "IBM Plex Sans KR", sans-serif;
+  font-weight: 700;
+  font-variation-settings: "wght" 700;
+}
+
+/*
+ * Animated Hero CTA from Stitch export
+ * Original by JaydipPrajapati1910 (Uiverse.io, MIT License)
+ */
+.uiverse-cta-btn {
+  --width: 152px;
+  --height: 46px;
+  --tooltip-height: 36px;
+  --tooltip-width: 120px;
+  --gap-between-tooltip-to-button: 16px;
+  --button-color: #222222;
+  display: inline-block;
+  width: var(--width);
+  height: var(--height);
+  background: var(--button-color);
+  position: relative;
+  text-align: center;
+  border-radius: 0.45em;
+  transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  border: none;
+}
+
+.uiverse-cta-btn::before {
+  position: absolute;
+  content: attr(data-tooltip);
+  width: var(--tooltip-width);
+  height: var(--tooltip-height);
+  background-color: #555555;
+  font-size: 0.8125rem;
+  color: #ffffff;
+  border-radius: 0.25em;
+  line-height: var(--tooltip-height);
+  bottom: calc(var(--height) + var(--gap-between-tooltip-to-button));
+  left: calc(50% - var(--tooltip-width) / 2);
+  transform: translateY(-6px);
+  pointer-events: none;
+}
+
+.uiverse-cta-btn::after {
+  position: absolute;
+  content: "";
+  width: 0;
+  height: 0;
+  border: 8px solid transparent;
+  border-top-color: #555555;
+  left: calc(50% - 8px);
+  bottom: calc(var(--height) + var(--gap-between-tooltip-to-button) - 16px);
+  transform: translateY(-6px);
+  pointer-events: none;
+}
+
+.uiverse-cta-btn::after,
+.uiverse-cta-btn::before {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 250ms ease, transform 250ms cubic-bezier(0.16, 1, 0.3, 1), visibility 250ms ease;
+}
+
+.uiverse-cta-wrapper {
+  overflow: hidden;
+  position: absolute;
+  inset: 0;
+  border-radius: 0.45em;
+}
+
+.uiverse-cta-text,
+.uiverse-cta-icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.uiverse-cta-text {
+  transform: translateY(0%);
+}
+
+.uiverse-cta-icon {
+  transform: translateY(100%);
+}
+
+.uiverse-cta-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.uiverse-cta-btn:hover,
+.uiverse-cta-btn:focus-visible {
+  background: #000000;
+}
+
+.uiverse-cta-btn:hover .uiverse-cta-text,
+.uiverse-cta-btn:focus-visible .uiverse-cta-text {
+  transform: translateY(-100%);
+}
+
+.uiverse-cta-btn:hover .uiverse-cta-icon,
+.uiverse-cta-btn:focus-visible .uiverse-cta-icon {
+  transform: translateY(0%);
+}
+
+.uiverse-cta-btn:hover::before,
+.uiverse-cta-btn:hover::after,
+.uiverse-cta-btn:focus-visible::before,
+.uiverse-cta-btn:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+@keyframes typing-dot {
+  0%, 80%, 100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+.typing-dot {
+  animation: typing-dot 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.16s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uiverse-cta-text,
+  .uiverse-cta-icon,
+  .uiverse-cta-btn::before,
+  .uiverse-cta-btn::after {
+    transition: none;
+  }
+  .typing-dot {
+    animation: none;
+    opacity: 0.65;
+  }
+}

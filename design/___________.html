@@ -1,0 +1,431 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>길잡이 AI — 나만의 학습 상담 챗봇</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7c01465cac9bc6f3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-accent': '#FFB3B3',
+        'deep-accent': '#972121',
+        'text-secondary': '#666666',
+        'divider-gray': '#E0E0E0',
+        'bg-tertiary': '#F5F5F5',
+        'border-subtle': '#CCCCCC',
+        'light-primary': '#000000',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFB3B3',
+        'light-on-primary-container': '#000000',
+        'light-secondary': '#972121',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F5F5F5',
+        'light-on-secondary-container': '#000000',
+        'light-tertiary': '#666666',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E0E0E0',
+        'light-on-tertiary-container': '#000000',
+        'light-error': '#972121',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFB3B3',
+        'light-on-error-container': '#000000',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#000000',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#F5F5F5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F5F5',
+        'light-surface-container': '#EBEBEB',
+        'light-surface-container-high': '#E0E0E0',
+        'light-surface-container-highest': '#CCCCCC',
+        'light-on-surface': '#000000',
+        'light-surface-variant': '#F5F5F5',
+        'light-on-surface-variant': '#666666',
+        'light-outline': '#000000',
+        'light-outline-variant': '#E0E0E0',
+        'light-inverse-surface': '#000000',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#FFB3B3',
+        'dark-primary': '#FFB3B3',
+        'dark-on-primary': '#000000',
+        'dark-primary-container': '#972121',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#CCCCCC',
+        'dark-on-secondary': '#000000',
+        'dark-secondary-container': '#333333',
+        'dark-on-secondary-container': '#FFFFFF',
+        'dark-tertiary': '#999999',
+        'dark-on-tertiary': '#000000',
+        'dark-tertiary-container': '#262626',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB3B3',
+        'dark-on-error': '#000000',
+        'dark-error-container': '#972121',
+        'dark-on-error-container': '#FFFFFF',
+        'dark-background': '#121212',
+        'dark-on-background': '#FFFFFF',
+        'dark-surface': '#121212',
+        'dark-surface-dim': '#000000',
+        'dark-surface-bright': '#262626',
+        'dark-surface-container-lowest': '#000000',
+        'dark-surface-container-low': '#1A1A1A',
+        'dark-surface-container': '#222222',
+        'dark-surface-container-high': '#2C2C2C',
+        'dark-surface-container-highest': '#363636',
+        'dark-on-surface': '#FFFFFF',
+        'dark-surface-variant': '#262626',
+        'dark-on-surface-variant': '#CCCCCC',
+        'dark-outline': '#CCCCCC',
+        'dark-outline-variant': '#333333',
+        'dark-inverse-surface': '#FFFFFF',
+        'dark-inverse-on-surface': '#000000',
+        'dark-inverse-primary': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"IBM Plex Mono"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '56px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '300' }],
+        'body-md': ['16px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @font-face {
+      font-family: 'Pretendard';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Thin.woff2') format('woff2');
+      font-weight: 100;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Pretendard';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraLight.woff2') format('woff2');
+      font-weight: 200;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Pretendard';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Light.woff2') format('woff2');
+      font-weight: 300;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Pretendard';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Pretendard';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Medium.woff2') format('woff2');
+      font-weight: 500;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Pretendard';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-SemiBold.woff2') format('woff2');
+      font-weight: 600;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Pretendard';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Bold.woff2') format('woff2');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Pretendard';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraBold.woff2') format('woff2');
+      font-weight: 800;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Pretendard';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Black.woff2') format('woff2');
+      font-weight: 900;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'PretendardVariable';
+      src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611030106@font-variable-694/variable-694/PretendardVariable.woff2') format('woff2');
+      font-weight: 45 930;
+      font-display: swap;
+    }
+    .hero-pretendard {
+      font-family: 'PretendardVariable', 'Pretendard', sans-serif;
+      font-variation-settings: "wght" 700;
+    }
+
+    /*
+     * From Uiverse.io by JaydipPrajapati1910 - https://uiverse.io/JaydipPrajapati1910/quick-stingray-2
+     * MIT License, Copyright (c) JaydipPrajapati1910 (Jaydip Prajapati)
+     */
+    .uiverse-cta-btn {
+      --width: 148px;
+      --height: 46px;
+      --tooltip-height: 36px;
+      --tooltip-width: 120px;
+      --gap-between-tooltip-to-button: 16px;
+      --button-color: #222;
+      --tooltip-color: #fff;
+      display: inline-block;
+      width: var(--width);
+      height: var(--height);
+      background: var(--button-color);
+      position: relative;
+      text-align: center;
+      border-radius: 0.45em;
+      transition: background 0.3s;
+      cursor: pointer;
+    }
+    .uiverse-cta-btn::before {
+      position: absolute;
+      content: attr(data-tooltip);
+      width: var(--tooltip-width);
+      height: var(--tooltip-height);
+      background-color: #555;
+      font-size: 0.875rem;
+      color: #fff;
+      border-radius: 0.25em;
+      line-height: var(--tooltip-height);
+      bottom: calc(var(--height) + var(--gap-between-tooltip-to-button) + 10px);
+      left: calc(50% - var(--tooltip-width) / 2);
+      pointer-events: none;
+    }
+    .uiverse-cta-btn::after {
+      position: absolute;
+      content: '';
+      width: 0;
+      height: 0;
+      border: 10px solid transparent;
+      border-top-color: #555;
+      left: calc(50% - 10px);
+      bottom: calc(100% + var(--gap-between-tooltip-to-button) - 10px);
+      pointer-events: none;
+    }
+    .uiverse-cta-btn::after,
+    .uiverse-cta-btn::before {
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.5s;
+    }
+    .uiverse-cta-text {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      top: 0;
+    }
+    .uiverse-cta-wrapper,
+    .uiverse-cta-text,
+    .uiverse-cta-icon {
+      overflow: hidden;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      left: 0;
+      color: #fff;
+    }
+    .uiverse-cta-text,
+    .uiverse-cta-icon {
+      transition: top 0.5s;
+    }
+    .uiverse-cta-icon {
+      color: #fff;
+      top: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .uiverse-cta-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+    .uiverse-cta-btn:hover {
+      background: #222;
+    }
+    .uiverse-cta-btn:hover .uiverse-cta-text {
+      top: -100%;
+    }
+    .uiverse-cta-btn:hover .uiverse-cta-icon {
+      top: 0;
+    }
+    .uiverse-cta-btn:hover::before,
+    .uiverse-cta-btn:hover::after {
+      opacity: 1;
+      visibility: visible;
+    }
+    .uiverse-cta-btn:hover::after {
+      bottom: calc(var(--height) + var(--gap-between-tooltip-to-button) - 20px);
+    }
+    .uiverse-cta-btn:hover::before {
+      bottom: calc(var(--height) + var(--gap-between-tooltip-to-button));
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 border-b border-light-outline-variant/40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <a href="MainPage.html" class="inline-flex items-center gap-2.5 text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-full pr-2 shrink-0">
+          <span class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+          </span>
+          <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">길잡이 AI</span>
+        </a>
+
+        <nav aria-label="주요 메뉴" class="flex flex-wrap items-center gap-1.5 sm:gap-3">
+          <a href="MainPage.html" class="px-2.5 sm:px-3 py-1.5 rounded-md font-label text-label-sm sm:text-label-md text-light-primary bg-light-surface-container-low transition-colors duration-state-change" data-design-text-token="label-md">홈</a>
+          <a href="../chatbot-input/ChatbotInputPage.html" class="px-2.5 sm:px-3 py-1.5 rounded-md font-label text-label-sm sm:text-label-md text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change" data-design-text-token="label-md">챗봇 상담</a>
+          <a href="../account-management/AccountManagementPage.html" class="px-2.5 sm:px-3 py-1.5 rounded-md font-label text-label-sm sm:text-label-md text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change" data-design-text-token="label-md">회원정보 관리</a>
+          <a href="../login-page/LoginPage.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">로그인</span>
+          </a>
+          <a href="../signup-page/SignUpPage.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary shadow-sm hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">회원가입</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col justify-center">
+      <!-- Hero Section -->
+      <section class="max-w-6xl mx-auto w-full px-6 py-12 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-6 flex flex-col items-start gap-6">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-light-surface-variant text-light-primary">
+            <span class="w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">1:1 맞춤형 AI 학습 상담</span>
+          </span>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="hero-pretendard text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">막막한 공부 고민,<br>대화로 가볍게 풀어보세요</h1>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">시험 계획 세우기부터 과목별 학습 전략, 집중력 유지 방법까지. 학습 상담 챗봇 길잡이 AI와 함께 나에게 맞는 공부 루틴을 찾아보세요.</p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <!-- From Uiverse.io by JaydipPrajapati1910 - https://uiverse.io/JaydipPrajapati1910/quick-stingray-2
+                 MIT License, Copyright (c) JaydipPrajapati1910 (Jaydip Prajapati) -->
+            <a href="../chatbot-input/ChatbotInputPage.html" data-tooltip="1:1 무료 상담" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="uiverse-cta-btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+              <div class="uiverse-cta-wrapper">
+                <span class="uiverse-cta-text font-label text-label-lg" data-design-text-token="label-lg">상담 시작하기</span>
+                <span class="uiverse-cta-icon" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="currentColor" height="16" width="16" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2.678 11.894a1 1 0 0 1 .287.801 11 11 0 0 1-.398 2c1.395-.323 2.247-.697 2.634-.893a1 1 0 0 1 .71-.074A8 8 0 0 0 8 14c3.996 0 7-2.807 7-6s-3.004-6-7-6-7 2.808-7 6c0 1.468.617 2.83 1.678 3.894m-.493 3.905a22 22 0 0 1-.713.129c-.2.032-.352-.176-.273-.362a10 10 0 0 0 .244-.637l.003-.01c.248-.72.45-1.548.524-2.319C.743 11.37 0 9.76 0 8c0-3.866 3.582-7 8-7s8 3.134 8 7-3.582 7-8 7a9 9 0 0 1-2.347-.306c-.52.263-1.639.742-3.468 1.105"></path>
+                  </svg>
+                </span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="bg-light-surface-container-lowest rounded-xl p-4 shadow-md border border-light-outline-variant/40">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCcVVgJlq05MgwjqIo2W3rR17W5bYJn0Ghsv4LlVoFVJC9MHbbcfQ0KYLX6RoD6WJKrHgACWAMh7ReGtEZhzOl6qsV0pjdKT4wqRELleGMfVHMZPQ6MFZkfh2KeHE2h6fzua5ixH4a6_2fUs5jhPFyWBnXsrL8j5XBrmqirVfTOgKRG6Nr1qvb_O-7czMUlkFH_znSRcIgKAqxQd8EECQj7BhaVp2xyL8JG3ki3sCAyuBsdOhS1zljSZQ" alt="차분한 책상 위에서 학습 상담 챗봇을 이용하는 모습" class="w-full h-auto rounded-lg object-cover aspect-[4/3]" data-stitch-original-src="d6a5d6ce5b9be41c===../../images/hero_counseling.jpg">
+          </div>
+        </div>
+      </section>
+
+      <!-- Focused Value Summary -->
+      <section class="max-w-6xl mx-auto w-full px-6 pb-16">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-lg p-6 shadow-sm border border-light-outline-variant/50 flex flex-col gap-3">
+            <div class="w-10 h-10 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
+            </div>
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">주간 학습 계획 설계</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">시험 일정과 가용 시간에 맞춰 실천 가능한 공부 일정을 함께 정리합니다.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-lg p-6 shadow-sm border border-light-outline-variant/50 flex flex-col gap-3">
+            <div class="w-10 h-10 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">psychology</span>
+            </div>
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">과목별 공부법 조언</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">개념 이해가 막히는 지점을 진단하고 복습 방법을 단계별로 안내합니다.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-lg p-6 shadow-sm border border-light-outline-variant/50 flex flex-col gap-3">
+            <div class="w-10 h-10 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">forum</span>
+            </div>
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">언제든 이어지는 상담</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">부담 없는 대화창에서 궁금한 점을 바로 묻고 명확한 답변을 받아보세요.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant/40 bg-light-surface-container-low">
+      <div class="max-w-6xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">© 2026 길잡이 AI. 모든 학습자의 성장을 응원합니다.</p>
+        <div class="flex items-center gap-6">
+          <a href="../login-page/LoginPage.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="body-sm">로그인</a>
+          <a href="../signup-page/SignUpPage.html" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="body-sm">회원가입</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

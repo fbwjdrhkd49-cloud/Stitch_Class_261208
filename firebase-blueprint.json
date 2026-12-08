@@ -1,0 +1,114 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private learner account profile linked 1:1 with a Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Authentication UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name shown in the counseling chat and account settings.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Learner account email address (PII, owner-only read).",
+          "minLength": 3,
+          "maxLength": 120,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$"
+        },
+        "provider": {
+          "type": "string",
+          "description": "Primary authentication provider used to create the account.",
+          "enum": ["google", "password"],
+          "maxLength": 20
+        },
+        "photoUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "Optional HTTPS avatar URL provided by Google Sign-In.",
+          "minLength": 8,
+          "maxLength": 500,
+          "pattern": "^https://.+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile document was created (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile document was last modified."
+        }
+      },
+      "required": ["uid", "name", "email", "provider", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual study counseling conversation turn stored under the owning user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning learner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "description": "Sender role in the conversation.",
+          "enum": ["user", "model"],
+          "maxLength": 10
+        },
+        "content": {
+          "type": "string",
+          "description": "Plain or markdown-formatted Korean counseling message text.",
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "24-hour HH:MM display timestamp label.",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "sequence": {
+          "type": "integer",
+          "description": "Monotonic integer sequence for deterministic chronological ordering."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the message was created (immutable)."
+        }
+      },
+      "required": ["ownerId", "role", "content", "timestamp", "sequence", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Owner-only private profile documents containing learner PII (name, email)."
+    },
+    "/users/{userId}/messages/{messageId}": {
+      "schema": {
+        "$ref": "#/entities/ChatMessage"
+      },
+      "description": "Owner-only counseling chat message subcollection parented by /users/{userId}."
+    }
+  }
+}
